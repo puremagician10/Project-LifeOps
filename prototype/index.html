@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LifeOps — Stage 1 UI Prototype (Screens 1 &amp; 2)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- =====================================================================
+       PERSISTENT TOP APPLICATION HEADER
+       Allows quick switching across the 4 Stage 1 core screens
+  ====================================================================== -->
+  <header class="app-header">
+    <div class="container header-inner">
+      <a href="#screen-setup" class="brand">
+        <span class="brand-mark" aria-hidden="true">LO</span>
+        <span class="brand-text">
+          <strong>LifeOps</strong>
+          <small>Stage 1 Static Prototype • IT 111</small>
+        </span>
+      </a>
+
+      <!-- Primary Screen Navigation (Pure HTML Anchor Links) -->
+      <nav class="main-nav" aria-label="Primary prototype views">
+        <a href="#screen-setup" class="nav-link active">1. Welcome &amp; Setup</a>
+        <a href="#screen-schedule" class="nav-link">2. Weekly Schedule</a>
+        <a href="#screen-tasks" class="nav-link nav-upcoming" title="Next step">3. Task List</a>
+        <a href="#screen-commitment" class="nav-link nav-upcoming" title="Next step">4. Add Commitment</a>
+      </nav>
+
+      <!-- Active Profile Pill -->
+      <div class="profile-pill">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Persona: <strong>Working Student</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+
+    <!-- ===================================================================
+         SCREEN 1: WELCOME & SETUP (Progressive Modularity Onboarding)
+         Viewports: Desktop (1440x900) & Mobile (390x844)
+    ==================================================================== -->
+    <section id="screen-setup" class="screen-section" aria-labelledby="setup-heading">
+      <div class="screen-badge-row">
+        <span class="screen-tag">Screen 1 of 4 • Onboarding</span>
+        <span class="principle-tag">Core Principle: Progressive Modularity</span>
+      </div>
+
+      <div class="setup-card">
+        <div class="setup-intro">
+          <h1 id="setup-heading">Welcome to LifeOps</h1>
+          <p>
+            One calm workspace for classes, work shifts, daily account check-ins, and bills.
+            Select your primary routine below—unselected modules stay hidden so your schedule stays clutter-free.
+          </p>
+        </div>
+
+        <!-- Step 1: Role Archetype Selector Cards (Pure CSS Radio Cards) -->
+        <fieldset class="setup-group">
+          <legend class="group-label">Step 1 — Choose Your Primary Profile</legend>
+          <div class="role-grid">
+
+            <!-- Role 1: Full-Time Student -->
+            <label class="role-card">
+              <input type="radio" name="user-role" value="student" />
+              <div class="role-card-body">
+                <div class="role-top">
+                  <span class="role-icon" aria-hidden="true">🎓</span>
+                  <span class="role-check" aria-hidden="true"></span>
+                </div>
+                <h2>Student</h2>
+                <p>Weekly class blocks, lab schedules, exam deadlines, and open study gaps.</p>
+                <span class="role-meta">Default: School + Personal + Bills</span>
+              </div>
+            </label>
+
+            <!-- Role 2: Working Person -->
+            <label class="role-card">
+              <input type="radio" name="user-role" value="worker" />
+              <div class="role-card-body">
+                <div class="role-top">
+                  <span class="role-icon" aria-hidden="true">💼</span>
+                  <span class="role-check" aria-hidden="true"></span>
+                </div>
+                <h2>Working Person</h2>
+                <p>Fixed or rotating shifts, personal errands, email check-ins, and monthly bills.</p>
+                <span class="role-meta">Default: Work + Personal + Bills</span>
+              </div>
+            </label>
+
+            <!-- Role 3: Working Student (Pre-selected for our sample) -->
+            <label class="role-card">
+              <input type="radio" name="user-role" value="working-student" checked />
+              <div class="role-card-body">
+                <div class="role-top">
+                  <span class="role-icon" aria-hidden="true">⚡</span>
+                  <span class="role-check" aria-hidden="true"></span>
+                </div>
+                <h2>Working Student</h2>
+                <p>Unified class + shift timeline with overlap alerts and protected study windows.</p>
+                <span class="role-meta">Default: All 4 Core Modules Active</span>
+              </div>
+            </label>
+
+          </div>
+        </fieldset>
+
+        <!-- Step 2: Color-Coded Life Module Toggle Switches -->
+        <fieldset class="setup-group">
+          <legend class="group-label">Step 2 — Customize Active Life Modules</legend>
+          <div class="module-toggle-grid">
+
+            <!-- Module 1: School -->
+            <label class="module-toggle-item mod-school">
+              <div class="module-info">
+                <span class="color-swatch swatch-school" aria-hidden="true"></span>
+                <div>
+                  <strong>School</strong>
+                  <small>Lectures, labs, study windows &amp; SLU portal reminders</small>
+                </div>
+              </div>
+              <input type="checkbox" class="toggle-input" checked />
+              <span class="toggle-switch" aria-hidden="true"></span>
+            </label>
+
+            <!-- Module 2: Work -->
+            <label class="module-toggle-item mod-work">
+              <div class="module-info">
+                <span class="color-swatch swatch-work" aria-hidden="true"></span>
+                <div>
+                  <strong>Work</strong>
+                  <small>Part-time shifts, prep windows &amp; supervisor email checks</small>
+                </div>
+              </div>
+              <input type="checkbox" class="toggle-input" checked />
+              <span class="toggle-switch" aria-hidden="true"></span>
+            </label>
+
+            <!-- Module 3: Personal -->
+            <label class="module-toggle-item mod-personal">
+              <div class="module-info">
+                <span class="color-swatch swatch-personal" aria-hidden="true"></span>
+                <div>
+                  <strong>Personal</strong>
+                  <small>Commute, meals, laundry, rest &amp; personal routines</small>
+                </div>
+              </div>
+              <input type="checkbox" class="toggle-input" checked />
+              <span class="toggle-switch" aria-hidden="true"></span>
+            </label>
+
+            <!-- Module 4: Bills & Expenses -->
+            <label class="module-toggle-item mod-bills">
+              <div class="module-info">
+                <span class="color-swatch swatch-bills" aria-hidden="true"></span>
+                <div>
+                  <strong>Bills &amp; Expenses (₱)</strong>
+                  <small>Recurring rent/utilities, due-date flags &amp; daily spending</small>
+                </div>
+              </div>
+              <input type="checkbox" class="toggle-input" checked />
+              <span class="toggle-switch" aria-hidden="true"></span>
+            </label>
+
+          </div>
+        </fieldset>
+
+        <!-- Privacy Note + Primary CTA -->
+        <div class="setup-footer">
+          <p class="privacy-note">
+            <strong>Privacy-First Scope:</strong> Only your selected core modules appear in your workspace. Optional lifestyle assistants remain disabled unless you opt in later.
+          </p>
+          <a href="#screen-schedule" class="btn-primary">
+            Build My Schedule <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider" />
+
+    <!-- ===================================================================
+         SCREEN 2: WEEKLY SCHEDULE VIEW (7-Day Desktop / Single-Day Mobile)
+         Sample Data: Persona C (Working Student, 6:00 AM - 10:00 PM)
+    ==================================================================== -->
+    <section id="screen-schedule" class="screen-section" aria-labelledby="schedule-heading">
+      <div class="screen-badge-row">
+        <span class="screen-tag">Screen 2 of 4 • Unified Timeline</span>
+        <span class="principle-tag">Sample: Working Student (Dec 14–20, 2026)</span>
+      </div>
+
+      <!-- Schedule Header & Quick Workload KPI Summary -->
+      <div class="schedule-header">
+        <div>
+          <h2 id="schedule-heading">Weekly Schedule View</h2>
+          <p class="subtitle">6:00 AM – 10:00 PM • Color-coded commitments, anchored reminders &amp; open study slots</p>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-chip">
+            <span class="kpi-value">52 hrs</span>
+            <span class="kpi-label">Committed</span>
+          </div>
+          <div class="kpi-chip kpi-free">
+            <span class="kpi-value">60 hrs</span>
+            <span class="kpi-label">FREE Windows</span>
+          </div>
+          <div class="kpi-chip kpi-warn">
+            <span class="kpi-value">1 Conflict</span>
+            <span class="kpi-label">Wed 5:00 PM</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- NON-BLOCKING AMBER CONFLICT WARNING BANNER -->
+      <div class="conflict-banner" role="alert">
+        <div class="conflict-icon" aria-hidden="true">⚠️</div>
+        <div class="conflict-body">
+          <strong>Schedule Overlap Detected — Wednesday, 5:00 PM – 6:00 PM</strong>
+          <p>
+            <code>SCHOOL: IT 112 Lab Extension</code> overlaps with <code>WORK: Part-Time Evening Shift</code>.
+            Your schedule remains saved—review or adjust either block before Wednesday.
+          </p>
+        </div>
+        <a href="#screen-commitment" class="btn-amber-outline">Resolve Overlap</a>
+      </div>
+
+      <!-- Color Legend & Module Filter Chips -->
+      <div class="legend-bar">
+        <span class="legend-item"><i class="dot dot-school"></i> School (21h)</span>
+        <span class="legend-item"><i class="dot dot-work"></i> Work (20h)</span>
+        <span class="legend-item"><i class="dot dot-personal"></i> Personal (10h)</span>
+        <span class="legend-item"><i class="dot dot-bills"></i> Bills (1h)</span>
+        <span class="legend-item"><i class="dot dot-free"></i> FREE Study Window</span>
+        <span class="legend-item"><i class="dot dot-reminder"></i> Anchored Daily Reminder</span>
+      </div>
+
+      <!-- =================================================================
+           MOBILE DAY-SWITCHER TABS (Visible only on <= 768px / 390x844)
+           Pure CSS radio-button pattern so mobile shows 1 clean day at a time
+      ================================================================== -->
+      <div class="schedule-wrapper">
+        <input type="radio" name="mobile-day" id="day-mon" class="day-radio" />
+        <input type="radio" name="mobile-day" id="day-tue" class="day-radio" />
+        <input type="radio" name="mobile-day" id="day-wed" class="day-radio" checked />
+        <input type="radio" name="mobile-day" id="day-thu" class="day-radio" />
+        <input type="radio" name="mobile-day" id="day-fri" class="day-radio" />
+        <input type="radio" name="mobile-day" id="day-sat" class="day-radio" />
+        <input type="radio" name="mobile-day" id="day-sun" class="day-radio" />
+
+        <div class="mobile-day-tabs" aria-label="Select day on mobile">
+          <label for="day-mon" class="day-tab">Mon</label>
+          <label for="day-tue" class="day-tab">Tue</label>
+          <label for="day-wed" class="day-tab">Wed <span class="tab-alert">!</span></label>
+          <label for="day-thu" class="day-tab">Thu</label>
+          <label for="day-fri" class="day-tab">Fri</label>
+          <label for="day-sat" class="day-tab">Sat</label>
+          <label for="day-sun" class="day-tab">Sun</label>
+        </div>
+
+        <!-- 7-DAY TIMELINE GRID (Desktop: 8 columns | Mobile: Time + Selected Day) -->
+        <div class="calendar-grid" role="table" aria-label="Weekly schedule from 6:00 AM to 10:00 PM">
+
+          <!-- Table Header Row -->
+          <div class="grid-row grid-head" role="row">
+            <div class="time-col head-cell" role="columnheader">Time</div>
+            <div class="day-col col-mon head-cell" role="columnheader">Monday</div>
+            <div class="day-col col-tue head-cell" role="columnheader">Tuesday</div>
+            <div class="day-col col-wed head-cell is-conflict-day" role="columnheader">Wednesday ⚠️</div>
+            <div class="day-col col-thu head-cell" role="columnheader">Thursday</div>
+            <div class="day-col col-fri head-cell" role="columnheader">Friday</div>
+            <div class="day-col col-sat head-cell" role="columnheader">Saturday</div>
+            <div class="day-col col-sun head-cell" role="columnheader">Sunday</div>
+          </div>
+
+          <!-- 06:00 AM – 07:00 AM -->
+          <div class="grid-row" role="row">
+            <div class="time-col" role="rowheader">6:00 AM</div>
+            <div class="day-col col-mon"><span class="slot slot-free">FREE • Morning Study</span></div>
+            <div class="day-col col-tue"><span class="slot slot-free">FREE • Morning Study</span></div>
+            <div class="day-col col-wed"><span class="slot slot-free">FREE • Morning Study</span></div>
+            <div class="day-col col-thu"><span class="slot slot-free">FREE • Morning Study</span></div>
+            <div class="day-col col-fri"><span class="slot slot-free">FREE • Morning Study</span></div>
+            <div class="day-col col-sat"><span class="slot slot-free">FREE</span></div>
+            <div class="day-col col-sun"><span class="slot slot-free">FREE</span></div>
+          </div>
+
+          <!-- 07:00 AM – 08:00 AM (Includes Anchored Reminder Badge REM-01) -->
+          <div class="grid-row" role="row">
+            <div class="time-col" role="rowheader">7:00 AM</div>
+            <div class="day-col col-mon">
+              <div class="slot slot-personal">
+                <strong>Commute &amp; Prep</strong>
+                <span class="reminder-badge">☑ SLU Student Gmail</span>
+              </div>
+            </div>
+            <div class="day-col col-tue"><span class="slot slot-free">FREE</span></div>
+            <div class="day-col col-wed">
+              <div class="slot slot-personal">
+                <strong>Commute &amp; Prep</strong>
+                <span class="reminder-badge">☑ SLU Student Gmail</span>
+              </div>
+            </div>
+            <div class="day-col col-thu"><span class="slot slot-free">FREE</span></div>
+            <div class="day-col col-fri">
+              <div class="slot slot-personal">
+                <strong>Commute &amp; Prep</strong>
+                <span class="reminder-badge">☑ SLU Student Gmail</span>
+              </div>
+            </div>
+            <div class="day-col col-sat"><span class="slot slot-free">FREE</span></div>
+            <div class="day-col col-sun"><span class="slot slot-free">FREE</span></div>
+          </div>
+
+          <!-- 08:00 AM – 09:00 AM -->
+          <div class="grid-row" role="row">
+            <div class="time-col" role="rowheader">8:00 AM</div>
+            <div class="day-col col-mon"><span class="slot slot-school"><strong>IT 111 Lecture</strong><small>8:00–9:00 AM</small></span></div>
+            <div class="day-col col-tue"><span class="slot slot-free">FREE • Review</span></div>
+            <div class="day-col col-wed"><span class="slot slot-school"><strong>IT 111 Lecture</strong><small>8:00–9:00 AM</small></span></div>
+            <div class="day-col col-thu"><span class="slot slot-free">FREE • Review</span></div>
+            <div class="day-col col-fri"><span class="slot slot-school"><strong>IT 111 Lecture</strong><small>8:00–9:00 AM</small></span></div>
+            <div class="day-col col-sat"><span class="slot slot-personal"><strong>Laundry &amp; Tidy</strong></span></div>
+            <div class="day-col col-sun"><span class="slot slot-free">FREE</span></div>
+          </div>
+
+          <!-- 09:00 AM – 10:00 AM -->
+          <div class="grid-row" role="row">
+            <div class="time-col" role="rowheader">9:00 AM</div>
+            <div class="day-col col-mon"><span class="slot slot-school"><strong>IT 111 Lab</strong><small>Comp Lab 2</small></span></div>
+            <div class="day-col col-tue"><span class="slot slot-school"><strong>IT 113 Discrete Math</strong><small>9:00–11:00 AM</small></span></div>
+            <div class="day-col col-wed"><span class="slot slot-school"><strong>IT 111 Lab</strong><small>Comp Lab 2</small></span></div>
+            <div class="day-col col-thu"><span class="slot slot-school"><strong>IT 113 Discrete Math</strong><small>9:00–11:00 AM</small></span></div>
+            <div class="day-col col-fri"><span class="slot slot-free">FREE • Study Window</span></div>
+            <div class="day-col col-sat"><span class="slot slot-personal"><strong>Weekly Groceries</strong></span></div>
+            <div class="day-col col-sun"><span class="slot slot-free">FREE</span></div>
+          </div>
+
+          <!-- 10:00 AM – 12:00 PM (Condensed 2-hour mid-morning block for clean vertical fit) -->
+          <div class="grid-row" role="row">
+            <div class="time-col" role="rowheader">10:00 AM<small>– 12 PM</small></div>
+            <div class="day-col col-mon"><span class="slot slot-free">FREE • Library Study (2h)</span></div>
+            <div class="day-col col-tue"><span class="slot slot-school"><strong>IT 113 Math (Cont.)</strong><small>+ 1h FREE Gap</small></span></div>
+            <div class="day-col col-wed"><span class="slot slot-free">FREE • Library Study (2h)</span></div>
+            <div class="day-col col-thu"><span class="slot slot-school"><strong>IT 113 Math (Cont.)</strong><small>+ 1h FREE Gap</small></span></div>
+            <div class="day-col col-fri"><span class="slot slot-school"><strong>GETHICS Lecture</strong><small>10:00 AM–12:00 PM</small></span></div>
+            <div class="day-col col-sat"><span class="slot slot-free">FREE • Personal Time</span></div>
+            <div class="day-col col-sun"><span class="slot slot-personal"><strong>Church &amp; Family</strong></span></div>
+          </div>
+
+          <!-- 12:00 PM – 01:00 PM -->
+          <div class="grid-row" role="row">
+            <div class="time-col" role="rowheader">12:00 PM</div>
+            <div class="day-col col-mon"><span class="slot slot-personal"><strong>Lunch Break</strong></span></div>
+            <div class="day-col col-tue"><span class="slot slot-personal"><strong>Lunch Break</strong></span></div>
+            <div class="day-col col-wed"><span class="slot slot-personal"><strong>Lunch Break</strong></span></div>
+            <div class="day-col col-thu"><span class="slot slot-personal"><strong>Lunch Break</strong></span></div>
+            <div class="day-col col-fri"><span class="slot slot-personal"><strong>Lunch Break</strong></span></div>
+            <div class="day-col col-sat"><span class="slot slot-personal"><strong>Lunch Break</strong></span></div>
+            <div class="day-col col-sun"><span class="slot slot-personal"><strong>Lunch Break</strong></span></div>
+          </div>
+
+          <!-- 01:00 PM – 03:00 PM -->
+          <div class="grid-row" role="row">
+            <div class="time-col" role="rowheader">1:00 PM<small>– 3 PM</small></div>
+            <div class="day-col col-mon"><span class="slot slot-school"><strong>IT 112 Prog 1 Lec/Lab</strong><small>1:00–3:00 PM</small></span></div>
+            <div class="day-col col-tue"><span class="slot slot-free">FREE • Coding Practice (2h)</span></div>
+            <div class="day-col col-wed"><span class="slot slot-school"><strong>IT 112 Prog 1 Lec/Lab</strong><small>1:00–3:00 PM</small></span></div>
+            <div class="day-col col-thu"><span class="slot slot-free">FREE • Coding Practice (2h)</span></div>
+            <div class="day-col col-fri"><span class="slot slot-free">FREE • Open Study (2h)</span></div>
+            <div class="day-col col-sat"><span class="slot slot-school"><strong>Group Project Sync</strong><small>IT 111 Proposal</small></span></div>
+            <div class="day-col col-sun"><span class="slot slot-free">FREE • Rest Window</span></div>
+          </div>
+
+          <!-- 03:00 PM – 04:00 PM (Includes Anchored Reminder REM-03) -->
+          <div class="grid-row" role="row">
+            <div class="time-col" role="rowheader">3:00 PM</div>
+            <div class="day-col col-mon"><span class="slot slot-free">FREE • Rest before Shift</span></div>
+            <div class="day-col col-tue"><span class="slot slot-personal"><strong>Personal Errands</strong></span></div>
+            <div class="day-col col-wed">
+              <div class="slot slot-free">
+                <strong>FREE • Pre-Shift Buffer</strong>
+                <span class="reminder-badge">☐ Personal / Bills Mail</span>
+              </div>
+            </div>
+            <div class="day-col col-thu">
+              <div class="slot slot-bills">
+                <strong>Pay Utilities &amp; Rent</strong>
+                <small>₱3,000 Boarding House</small>
+              </div>
+            </div>
+            <div class="day-col col-fri"><span class="slot slot-free">FREE • Rest before Shift</span></div>
+            <div class="day-col col-sat"><span class="slot slot-free">FREE</span></div>
+            <div class="day-col col-sun"><span class="slot slot-free">FREE</span></div>
+          </div>
+
+          <!-- 04:00 PM – 05:00 PM (Includes Anchored Reminder REM-02) -->
+          <div class="grid-row" role="row">
+            <div class="time-col" role="rowheader">4:00 PM</div>
+            <div class="day-col col-mon">
+              <div class="slot slot-work">
+                <strong>Work Shift Prep</strong>
+                <span class="reminder-badge">☐ Work Shift Email</span>
+              </div>
+            </div>
+            <div class="day-col col-tue"><span class="slot slot-free">FREE • Evening Study</span></div>
+            <div class="day-col col-wed">
+              <div class="slot slot-work">
+                <strong>Work Shift Prep</strong>
+                <span class="reminder-badge">☐ Work Shift Email</span>
+              </div>
+            </div>
+            <div class="day-col col-thu"><span class="slot slot-free">FREE • Evening Study</span></div>
+            <div class="day-col col-fri">
+              <div class="slot slot-work">
+                <strong>Work Shift Prep</strong>
+                <span class="reminder-badge">☐ Work Shift Email</span>
+              </div>
+            </div>
+            <div class="day-col col-sat"><span class="slot slot-free">FREE</span></div>
+            <div class="day-col col-sun"><span class="slot slot-free">FREE</span></div>
+          </div>
+
+          <!-- 05:00 PM – 06:00 PM (CONFLICT SLOT ON WEDNESDAY!) -->
+          <div class="grid-row" role="row">
+            <div class="time-col" role="rowheader">5:00 PM</div>
+            <div class="day-col col-mon"><span class="slot slot-work"><strong>Part-Time Shift</strong><small>5:00–9:00 PM</small></span></div>
+            <div class="day-col col-tue"><span class="slot slot-free">FREE • Study / Dinner</span></div>
+            <div class="day-col col-wed">
+              <div class="slot slot-conflict">
+                <strong>⚠️ CONFLICT (5–6 PM)</strong>
+                <small>IT 112 Lab + Work Shift</small>
+              </div>
+            </div>
+            <div class="day-col col-thu"><span class="slot slot-free">FREE • Study / Dinner</span></div>
+            <div class="day-col col-fri"><span class="slot slot-work"><strong>Part-Time Shift</strong><small>5:00–9:00 PM</small></span></div>
+            <div class="day-col col-sat"><span class="slot slot-work"><strong>Weekend Shift</strong><small>5:00–9:00 PM</small></span></div>
+            <div class="day-col col-sun"><span class="slot slot-free">FREE</span></div>
+          </div>
+
+          <!-- 06:00 PM – 09:00 PM -->
+          <div class="grid-row" role="row">
+            <div class="time-col" role="rowheader">6:00 PM<small>– 9 PM</small></div>
+            <div class="day-col col-mon"><span class="slot slot-work"><strong>Part-Time Shift (Cont.)</strong><small>Ends 9:00 PM</small></span></div>
+            <div class="day-col col-tue"><span class="slot slot-free">FREE • Assignment Block (3h)</span></div>
+            <div class="day-col col-wed"><span class="slot slot-work"><strong>Part-Time Shift (Cont.)</strong><small>Ends 9:00 PM</small></span></div>
+            <div class="day-col col-thu"><span class="slot slot-free">FREE • Assignment Block (3h)</span></div>
+            <div class="day-col col-fri"><span class="slot slot-work"><strong>Part-Time Shift (Cont.)</strong><small>Ends 9:00 PM</small></span></div>
+            <div class="day-col col-sat"><span class="slot slot-work"><strong>Weekend Shift (Cont.)</strong><small>Ends 9:00 PM</small></span></div>
+            <div class="day-col col-sun"><span class="slot slot-personal"><strong>Weekly Meal Prep</strong><small>7:00–9:00 PM</small></span></div>
+          </div>
+
+          <!-- 09:00 PM – 10:00 PM (Includes Anchored Reminder REM-04) -->
+          <div class="grid-row" role="row">
+            <div class="time-col" role="rowheader">9:00 PM</div>
+            <div class="day-col col-mon"><span class="slot slot-free">FREE • Wind Down</span></div>
+            <div class="day-col col-tue"><span class="slot slot-free">FREE • Wind Down</span></div>
+            <div class="day-col col-wed">
+              <div class="slot slot-free">
+                <strong>FREE • Wind Down</strong>
+                <span class="reminder-badge">☐ GitHub / Dev Check</span>
+              </div>
+            </div>
+            <div class="day-col col-thu"><span class="slot slot-free">FREE • Wind Down</span></div>
+            <div class="day-col col-fri"><span class="slot slot-free">FREE • Wind Down</span></div>
+            <div class="day-col col-sat"><span class="slot slot-free">FREE • Wind Down</span></div>
+            <div class="day-col col-sun"><span class="slot slot-free">FREE • Prep for Mon</span></div>
+          </div>
+
+        </div><!-- /.calendar-grid -->
+      </div><!-- /.schedule-wrapper -->
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      <p>LifeOps Stage 1 UI Prototype • Prepared for IT 111 • Pure Semantic HTML5 &amp; CSS3</p>
+    </div>
+  </footer>
+
+</body>
+</html>

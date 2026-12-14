@@ -1,0 +1,836 @@
+/* =========================================================================
+   LIFEOPS STAGE 1 PROTOTYPE — STYLESHEET (Pure CSS3, Zero Frameworks)
+   Supports Desktop (1440x900) and Mobile (390x844) Responsive Layouts
+   ========================================================================= */
+
+/* 1. DESIGN TOKENS (CSS Custom Properties) */
+:root {
+  /* Neutral Surfaces & Text */
+  --bg-page: #f4f7f9;
+  --bg-card: #ffffff;
+  --bg-subtle: #f8fafc;
+  --border-color: #dde4ec;
+  --text-main: #182230;
+  --text-muted: #526071;
+
+  /* Brand Primary (Deep Teal) */
+  --brand-primary: #0f766e;
+  --brand-primary-dark: #0b5a54;
+  --brand-primary-soft: #e6f4f1;
+
+  /* Color-Coded Life Modules (Progressive Modularity) */
+  --school-bg: #e0f2fe;
+  --school-border: #0284c7;
+  --school-text: #075985;
+
+  --work-bg: #ede9fe;
+  --work-border: #7c3aed;
+  --work-text: #5b21b6;
+
+  --personal-bg: #dcfce7;
+  --personal-border: #16a34a;
+  --personal-text: #166534;
+
+  --bills-bg: #fce7f3;
+  --bills-border: #db2777;
+  --bills-text: #9d174d;
+
+  /* Special States: FREE Study Window & Amber Conflict Warning */
+  --free-bg: #f0fdf4;
+  --free-border: #86efac;
+  --free-text: #15803d;
+
+  --amber-bg: #fef3c7;
+  --amber-border: #f59e0b;
+  --amber-text: #92400e;
+
+  /* Layout & Elevation */
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
+}
+
+/* 2. BASE RESET & TYPOGRAPHY */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+.container {
+  width: 100%;
+  max-width: 1360px; /* Fits comfortably inside 1440x900 desktop viewport */
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* 3. PERSISTENT TOP HEADER */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 64px;
+  flex-wrap: wrap;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--text-main);
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: var(--brand-primary);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.brand-text small {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.45rem 0.8rem;
+  border-radius: 8px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary);
+}
+
+.nav-upcoming {
+  opacity: 0.6;
+}
+
+.profile-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #16a34a;
+}
+
+/* 4. SHARED SECTION LAYOUT */
+.main-content {
+  padding-top: 1.5rem;
+  padding-bottom: 3rem;
+}
+
+.screen-section {
+  scroll-margin-top: 80px;
+}
+
+.screen-badge-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.screen-tag,
+.principle-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+}
+
+.screen-tag {
+  background: var(--brand-primary);
+  color: #ffffff;
+}
+
+.principle-tag {
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary);
+}
+
+.section-divider {
+  border: 0;
+  border-top: 2px dashed var(--border-color);
+  margin: 2.5rem 0;
+}
+
+/* =========================================================================
+   5. SCREEN 1: WELCOME & SETUP STYLES
+   ========================================================================= */
+.setup-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 1.75rem;
+}
+
+.setup-intro h1 {
+  margin: 0 0 0.35rem;
+  font-size: 1.75rem;
+}
+
+.setup-intro p {
+  margin: 0 0 1.5rem;
+  color: var(--text-muted);
+  max-width: 72ch;
+}
+
+.setup-group {
+  border: 0;
+  padding: 0;
+  margin: 0 0 1.5rem;
+}
+
+.group-label {
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 0.75rem;
+  color: var(--text-main);
+}
+
+/* Role Selector Cards (3-column desktop, 1-column mobile) */
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.role-card {
+  cursor: pointer;
+  display: block;
+}
+
+/* Hide native radio dot but keep accessible */
+.role-card input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.role-card-body {
+  height: 100%;
+  background: var(--bg-subtle);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+
+.role-card:hover .role-card-body {
+  border-color: var(--brand-primary);
+}
+
+/* Selected Role State */
+.role-card input[type="radio"]:checked + .role-card-body {
+  background: var(--brand-primary-soft);
+  border-color: var(--brand-primary);
+}
+
+.role-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.role-icon {
+  font-size: 1.5rem;
+}
+
+.role-check {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--border-color);
+  background: #ffffff;
+}
+
+.role-card input[type="radio"]:checked + .role-card-body .role-check {
+  border-color: var(--brand-primary);
+  background: var(--brand-primary);
+  box-shadow: inset 0 0 0 4px #ffffff;
+}
+
+.role-card-body h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.role-card-body p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  flex-grow: 1;
+}
+
+.role-meta {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--brand-primary);
+  margin-top: 0.25rem;
+}
+
+/* Module Toggle Switches Grid */
+.module-toggle-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+}
+
+.module-toggle-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.module-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.module-info strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.module-info small {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.color-swatch {
+  width: 14px;
+  height: 36px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.swatch-school   { background: var(--school-border); }
+.swatch-work     { background: var(--work-border); }
+.swatch-personal { background: var(--personal-border); }
+.swatch-bills    { background: var(--bills-border); }
+
+/* Pure CSS Toggle Switch */
+.toggle-input {
+  position: absolute;
+  opacity: 0;
+}
+
+.toggle-switch {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  background: #cbd5e1;
+  border-radius: 999px;
+  flex-shrink: 0;
+  transition: background 0.2s ease;
+}
+
+.toggle-switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 0.2s ease;
+}
+
+.toggle-input:checked + .toggle-switch {
+  background: var(--brand-primary);
+}
+
+.toggle-input:checked + .toggle-switch::after {
+  transform: translateX(20px);
+}
+
+/* Setup Footer & Primary CTA */
+.setup-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.privacy-note {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  max-width: 65ch;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--brand-primary);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.8rem 1.4rem;
+  border-radius: var(--radius-md);
+  transition: background 0.15s ease;
+}
+
+.btn-primary:hover {
+  background: var(--brand-primary-dark);
+}
+
+/* =========================================================================
+   6. SCREEN 2: WEEKLY SCHEDULE VIEW STYLES
+   ========================================================================= */
+.schedule-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.schedule-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.subtitle {
+  margin: 0.2rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.kpi-strip {
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.kpi-chip {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.45rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.kpi-value {
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.kpi-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.kpi-free {
+  background: var(--free-bg);
+  border-color: var(--free-border);
+  color: var(--free-text);
+}
+
+.kpi-warn {
+  background: var(--amber-bg);
+  border-color: var(--amber-border);
+  color: var(--amber-text);
+}
+
+/* Non-Blocking Amber Conflict Warning Banner */
+.conflict-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  background: var(--amber-bg);
+  border: 1.5px solid var(--amber-border);
+  border-left-width: 6px;
+  color: var(--amber-text);
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--radius-md);
+  margin-bottom: 1rem;
+}
+
+.conflict-icon {
+  font-size: 1.35rem;
+}
+
+.conflict-body {
+  flex: 1;
+  min-width: 240px;
+}
+
+.conflict-body p {
+  margin: 0.15rem 0 0;
+  font-size: 0.85rem;
+}
+
+.conflict-body code {
+  background: rgba(255, 255, 255, 0.65);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.btn-amber-outline {
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber-text);
+  border: 1.5px solid var(--amber-text);
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+/* Color Legend */
+.legend-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 0.85rem;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.dot-school   { background: var(--school-border); }
+.dot-work     { background: var(--work-border); }
+.dot-personal { background: var(--personal-border); }
+.dot-bills    { background: var(--bills-border); }
+.dot-free     { background: var(--free-border); }
+.dot-reminder { background: #0f172a; }
+
+/* Mobile Day Tabs (Hidden on Desktop 1440x900) */
+.day-radio,
+.mobile-day-tabs {
+  display: none;
+}
+
+/* 7-Day Desktop Calendar Grid */
+.calendar-grid {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.grid-row {
+  display: grid;
+  grid-template-columns: 88px repeat(7, minmax(0, 1fr));
+  border-bottom: 1px solid var(--border-color);
+}
+
+.grid-row:last-child {
+  border-bottom: 0;
+}
+
+.grid-head {
+  background: var(--bg-subtle);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.head-cell {
+  padding: 0.75rem 0.5rem;
+  text-align: center;
+}
+
+.is-conflict-day {
+  background: var(--amber-bg);
+  color: var(--amber-text);
+}
+
+.time-col {
+  padding: 0.6rem 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--bg-subtle);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.time-col small {
+  font-weight: 500;
+  font-size: 0.68rem;
+}
+
+.day-col {
+  padding: 0.35rem;
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  align-items: stretch;
+}
+
+.day-col:last-child {
+  border-right: 0;
+}
+
+/* Color-Coded Time Block Pills */
+.slot {
+  width: 100%;
+  border-radius: 7px;
+  padding: 0.4rem 0.5rem;
+  font-size: 0.76rem;
+  line-height: 1.3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.15rem;
+  border-left: 3.5px solid transparent;
+}
+
+.slot small {
+  font-size: 0.69rem;
+  opacity: 0.85;
+}
+
+.slot-school {
+  background: var(--school-bg);
+  border-left-color: var(--school-border);
+  color: var(--school-text);
+}
+
+.slot-work {
+  background: var(--work-bg);
+  border-left-color: var(--work-border);
+  color: var(--work-text);
+}
+
+.slot-personal {
+  background: var(--personal-bg);
+  border-left-color: var(--personal-border);
+  color: var(--personal-text);
+}
+
+.slot-bills {
+  background: var(--bills-bg);
+  border-left-color: var(--bills-border);
+  color: var(--bills-text);
+}
+
+.slot-free {
+  background: var(--free-bg);
+  border: 1px dashed var(--free-border);
+  color: var(--free-text);
+  font-weight: 600;
+}
+
+.slot-conflict {
+  background: var(--amber-bg);
+  border: 1.5px solid var(--amber-border);
+  border-left-width: 4px;
+  color: var(--amber-text);
+}
+
+/* Schedule-Anchored Daily Reminder Badge */
+.reminder-badge {
+  display: inline-block;
+  margin-top: 0.2rem;
+  padding: 0.15rem 0.4rem;
+  border-radius: 5px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.18);
+  color: var(--text-main);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.app-footer {
+  text-align: center;
+  padding: 1.5rem 0;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-card);
+}
+
+/* =========================================================================
+   7. MOBILE RESPONSIVE RULES (<= 768px, optimized for 390x844 iPhone/Android)
+   ========================================================================= */
+@media (max-width: 768px) {
+  .setup-card {
+    padding: 1.15rem;
+  }
+
+  /* Stack Role Cards & Module Toggles into 1 Column */
+  .role-grid,
+  .module-toggle-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-primary {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Show Interactive Pure-CSS Day Tabs on Mobile */
+  .mobile-day-tabs {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.25rem;
+    margin-bottom: 0.75rem;
+    background: var(--bg-card);
+    padding: 0.35rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+  }
+
+  .day-tab {
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.45rem 0.2rem;
+    border-radius: 7px;
+    cursor: pointer;
+    color: var(--text-muted);
+  }
+
+  .tab-alert {
+    display: inline-block;
+    background: var(--amber-border);
+    color: #ffffff;
+    border-radius: 50%;
+    width: 14px;
+    height: 14px;
+    font-size: 0.65rem;
+    line-height: 14px;
+  }
+
+  /* Highlight Active Day Tab */
+  #day-mon:checked ~ .mobile-day-tabs label[for="day-mon"],
+  #day-tue:checked ~ .mobile-day-tabs label[for="day-tue"],
+  #day-wed:checked ~ .mobile-day-tabs label[for="day-wed"],
+  #day-thu:checked ~ .mobile-day-tabs label[for="day-thu"],
+  #day-fri:checked ~ .mobile-day-tabs label[for="day-fri"],
+  #day-sat:checked ~ .mobile-day-tabs label[for="day-sat"],
+  #day-sun:checked ~ .mobile-day-tabs label[for="day-sun"] {
+    background: var(--brand-primary);
+    color: #ffffff;
+  }
+
+  /* Convert 8-Column Desktop Grid into 2-Column Mobile Single-Day Timeline */
+  .grid-row {
+    grid-template-columns: 78px 1fr;
+  }
+
+  /* Hide all day columns by default on mobile */
+  .day-col {
+    display: none;
+  }
+
+  /* Reveal ONLY the selected day column */
+  #day-mon:checked ~ .calendar-grid .col-mon,
+  #day-tue:checked ~ .calendar-grid .col-tue,
+  #day-wed:checked ~ .calendar-grid .col-wed,
+  #day-thu:checked ~ .calendar-grid .col-thu,
+  #day-fri:checked ~ .calendar-grid .col-fri,
+  #day-sat:checked ~ .calendar-grid .col-sat,
+  #day-sun:checked ~ .calendar-grid .col-sun {
+    display: flex;
+  }
+}
